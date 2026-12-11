@@ -1,0 +1,496 @@
+Question 1
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#a855f7, #e91eff 50%, #38c6e8);
+  }
+
+  .container {
+    width: 380px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 40px 35px 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  }
+
+  .container h1 { text-align: center; font-size: 30px; font-weight: 700; color: #222; margin-bottom: 35px; }
+
+  .field label { font-size: 12px; font-weight: 500; color: #333; }
+  .input-box {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+    margin-bottom: 22px;
+  }
+  .input-box i { color: #999; width: 24px; font-size: 15px; }
+  .input-box input {
+    border: none; outline: none; width: 100%;
+    font-size: 13px; padding: 4px;
+  }
+  .input-box:focus-within { border-bottom-color: #a855f7; }
+
+  .forgot { text-align: right; margin-top: -12px; }
+  .forgot a { font-size: 11px; color: #777; text-decoration: none; }
+
+  .login-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    cursor: pointer;
+    background: linear-gradient(to right, #22d3ee, #a78bfa, #f0f);
+    transition: opacity .3s, transform .2s;
+  }
+  .login-btn:hover { opacity: .85; transform: translateY(-1px); }
+
+  .or { text-align: center; font-size: 11px; color: #555; margin-top: 30px; }
+
+  .social { display: flex; justify-content: center; gap: 12px; margin-top: 15px; }
+  .social a {
+    width: 34px; height: 34px; border-radius: 50%;
+    display: flex; justify-content: center; align-items: center;
+    text-decoration: none;
+    transition: transform .2s;
+  }
+  .social a:hover { transform: scale(1.12); }
+  .social a img { width: 18px; height: 18px; object-fit: contain; }
+  .fb { background: #3b5998; }
+  .tw { background: #1da1f2; }
+  .gg { background: #dd4b39; }
+
+  .signup { text-align: center; margin-top: 70px; }
+  .signup p { font-size: 11px; color: #555; }
+  .signup a { font-size: 11px; color: #222; text-decoration: none; font-weight: 500; text-transform: uppercase; }
+  .signup a:hover { text-decoration: underline; }
+
+  .hidden { display: none; }
+
+  .success-view {
+    text-align: center;
+    padding: 20px 0 10px;
+  }
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 32px;
+    background: linear-gradient(to right, #22d3ee, #a78bfa, #f0f);
+  }
+  .success-view h1 { margin-bottom: 12px; }
+  .success-msg {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 20px;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div id="login-view">
+      <h1>Login</h1>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <div class="input-box">
+            <i class="fa fa-user-o"></i>
+            <input type="text" id="username" placeholder="Type your username" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-box">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="password" placeholder="Type your password" required>
+          </div>
+        </div>
+
+        <div class="forgot"><a href="#">Forgot password?</a></div>
+
+        <button type="submit" class="login-btn">LOGIN</button>
+      </form>
+
+      <p class="or">Or Sign Up Using</p>
+      <div class="social">
+        <a href="#" class="fb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/960px-Facebook_f_logo_%282019%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Facebook"></a>
+        <a href="#" class="tw"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Coast_twitter.png/960px-Coast_twitter.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Twitter"></a>
+        <a href="#" class="gg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/960px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Google"></a>
+      </div>
+
+      <div class="signup">
+        <p>Or Sign Up Using</p>
+        <a href="#">Sign Up</a>
+      </div>
+    </div>
+
+    <div id="success-view" class="success-view hidden" role="status" aria-live="polite">
+      <div class="success-icon"><i class="fa fa-check" aria-hidden="true"></i></div>
+      <h1>Login Successful</h1>
+      <p class="success-msg">Welcome back, <strong id="display-user"></strong>.</p>
+      <button type="button" id="logout-btn" class="login-btn">LOG OUT</button>
+    </div>
+  </div>
+
+  <script>
+    const loginView = document.getElementById('login-view');
+    const successView = document.getElementById('success-view');
+    const loginForm = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const displayUser = document.getElementById('display-user');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      if (!username) return;
+
+      displayUser.textContent = username;
+      document.title = 'Login Successful';
+      loginView.classList.add('hidden');
+      successView.classList.remove('hidden');
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      loginForm.reset();
+      document.title = 'Login';
+      successView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      usernameInput.focus();
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+Question 2
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="center-wrap">
+    <div class="form-card">
+
+      <div class="form-header">
+        <h2>Create Account</h2>
+      </div>
+
+      <form class="form-body" id="account-form">
+
+        <div class="row">
+          <div class="field">
+            <label for="fname">First name <span class="req">*</span></label>
+            <input type="text" id="fname" name="fname" placeholder="enter your first name" />
+          </div>
+          <div class="field">
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" name="lname" placeholder="enter your last name" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email<span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="enter your email" />
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="pwd">Password <span class="req">*</span></label>
+            <input type="password" id="pwd" name="pwd" placeholder="enter your password" />
+          </div>
+          <div class="field">
+            <label for="cpwd">Confirm Password <span class="req">*</span></label>
+            <input type="password" id="cpwd" name="cpwd" placeholder="enter your password again" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="group-label">Gender:</label>
+            <div class="options">
+              <label class="opt"><input type="radio" name="gender" value="male" /> Male</label>
+              <label class="opt"><input type="radio" name="gender" value="female" /> Female</label>
+            </div>
+          </div>
+          <div class="field">
+            <label class="group-label">Hobbies</label>
+            <div class="options">
+              <label class="opt"><input type="checkbox" name="hobby" value="music" /> Music</label>
+              <label class="opt"><input type="checkbox" name="hobby" value="sports" /> Sports</label>
+              <label class="opt"><input type="checkbox" name="hobby" value="travel" /> Travel</label>
+              <label class="opt"><input type="checkbox" name="hobby" value="movies" /> Movies</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="income-source">Source of Income</label>
+            <select id="income-source" name="income-source">
+              <option>Employed</option>
+              <option>Self-Employed</option>
+              <option>Student</option>
+              <option>Unemployed</option>
+              <option>Retired</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="income">Income</label>
+            <div class="income-row">
+              <input type="range" id="income" name="income" min="0" max="100" value="20" />
+              <output class="income-badge" id="income-value" for="income">20K</output>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="pic">Upload Profile Picture</label>
+            <input type="file" id="pic" name="pic" />
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" value="18" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="4"></textarea>
+        </div>
+
+      </form>
+
+      <div class="form-footer">
+        <button type="submit" form="account-form" class="create-btn">Create</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const incomeSlider = document.getElementById('income');
+    const incomeValue = document.getElementById('income-value');
+
+    function updateIncomeBadge() {
+      incomeValue.textContent = `${incomeSlider.value}K`;
+    }
+
+    incomeSlider.addEventListener('input', updateIncomeBadge);
+    updateIncomeBadge();
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+STYLE
+:root {
+    --accent: #1ab394;
+    --accent-dark: #128a72;
+    --border: #d9dde3;
+    --label: #333;
+    --muted: #9aa1a9;
+  }
+  
+  * { box-sizing: border-box; }
+  
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f8d7cd;
+    color: var(--label);
+  }
+  
+  .center-wrap {
+    min-height: 100svh;
+    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .form-card {
+    width: 100%;
+    max-width: 760px;
+    background: #fff;
+    border: 6px solid #4a90c2;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  
+  .form-header {
+    background: #e9edf1;
+    border-bottom: 1px solid var(--border);
+    padding: 18px;
+    text-align: center;
+  }
+  
+  .form-header h2 {
+    margin: 0;
+    color: #444;
+    font-weight: bold;
+  }
+  
+  .form-body {
+    padding: 20px 24px;
+  }
+  
+  .row {
+    display: flex;
+    gap: 24px;
+  }
+  
+  .row .field { flex: 1; }
+  
+  .field {
+    margin-bottom: 16px;
+  }
+  
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  
+  .group-label { color: var(--label); }
+  
+  .req { color: #e74c3c; }
+  
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-size: 14px;
+    color: var(--label);
+  }
+  
+  input::placeholder { color: var(--muted); }
+  
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  
+  textarea { resize: vertical; }
+  
+  .options {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: normal;
+    color: var(--label);
+    margin: 0;
+  }
+  
+  .opt input { accent-color: var(--accent); }
+  
+  .income-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .income-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+  }
+  
+  .income-badge {
+    background: var(--accent);
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    min-width: 54px;
+    text-align: center;
+  }
+  
+  .form-footer {
+    background: #f4f6f8;
+    border-top: 1px solid var(--border);
+    padding: 14px 24px;
+    text-align: right;
+  }
+  
+  .create-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 26px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  .create-btn:hover { background: var(--accent-dark); }
+  
+  @media (max-width: 640px) {
+    .row { flex-direction: column; gap: 0; }
+  }
+  
