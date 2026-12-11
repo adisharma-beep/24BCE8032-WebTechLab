@@ -46,6 +46,7 @@ Question 1
 
   .forgot { text-align: right; margin-top: -12px; }
   .forgot a { font-size: 11px; color: #777; text-decoration: none; }
+  .forgot a:hover { text-decoration: underline; }
 
   .login-btn {
     width: 100%;
@@ -108,6 +109,18 @@ Question 1
     margin-bottom: 20px;
     word-break: break-word;
   }
+
+  .status-note {
+    font-size: 12px;
+    color: #7e22ce;
+    text-align: center;
+    margin-top: 14px;
+    min-height: 18px;
+    word-break: break-word;
+  }
+  .back-link { text-align: center; margin-top: 22px; }
+  .back-link a { font-size: 12px; color: #555; text-decoration: none; }
+  .back-link a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -132,22 +145,41 @@ Question 1
           </div>
         </div>
 
-        <div class="forgot"><a href="#">Forgot password?</a></div>
+        <div class="forgot"><a href="#" id="forgot-link">Forgot password?</a></div>
 
         <button type="submit" class="login-btn">LOGIN</button>
       </form>
 
       <p class="or">Or Sign Up Using</p>
       <div class="social">
-        <a href="#" class="fb"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/960px-Facebook_f_logo_%282019%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Facebook"></a>
-        <a href="#" class="tw"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Coast_twitter.png/960px-Coast_twitter.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Twitter"></a>
-        <a href="#" class="gg"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/960px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Google"></a>
+        <a href="#" class="fb" data-provider="Facebook" aria-label="Continue with Facebook"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Facebook_f_logo_%282019%29.svg/960px-Facebook_f_logo_%282019%29.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Facebook"></a>
+        <a href="#" class="tw" data-provider="Twitter" aria-label="Continue with Twitter"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Coast_twitter.png/960px-Coast_twitter.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Twitter"></a>
+        <a href="#" class="gg" data-provider="Google" aria-label="Continue with Google"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Google_Favicon_2025.svg/960px-Google_Favicon_2025.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Google"></a>
       </div>
 
       <div class="signup">
         <p>Or Sign Up Using</p>
         <a href="#">Sign Up</a>
       </div>
+    </div>
+
+    <div id="forgot-view" class="hidden">
+      <h1>Reset Password</h1>
+
+      <form id="forgot-form">
+        <div class="field">
+          <label for="reset-account">Username or Email</label>
+          <div class="input-box">
+            <i class="fa fa-envelope-o"></i>
+            <input type="text" id="reset-account" placeholder="Type your username or email" required>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn">SEND RESET LINK</button>
+      </form>
+
+      <p id="reset-status" class="status-note" role="status" aria-live="polite"></p>
+      <div class="back-link"><a href="#" id="back-to-login">Back to Login</a></div>
     </div>
 
     <div id="success-view" class="success-view hidden" role="status" aria-live="polite">
@@ -160,33 +192,82 @@ Question 1
 
   <script>
     const loginView = document.getElementById('login-view');
+    const forgotView = document.getElementById('forgot-view');
     const successView = document.getElementById('success-view');
     const loginForm = document.getElementById('login-form');
+    const forgotForm = document.getElementById('forgot-form');
     const usernameInput = document.getElementById('username');
+    const resetInput = document.getElementById('reset-account');
+    const resetStatus = document.getElementById('reset-status');
     const displayUser = document.getElementById('display-user');
+    const forgotLink = document.getElementById('forgot-link');
+    const backToLogin = document.getElementById('back-to-login');
     const logoutBtn = document.getElementById('logout-btn');
+    const socialButtons = document.querySelectorAll('.social a[data-provider]');
+
+    function showSuccess(label) {
+      displayUser.textContent = label;
+      document.title = 'Login Successful';
+      loginView.classList.add('hidden');
+      forgotView.classList.add('hidden');
+      successView.classList.remove('hidden');
+    }
 
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const username = usernameInput.value.trim();
       if (!username) return;
 
-      displayUser.textContent = username;
-      document.title = 'Login Successful';
+      showSuccess(username);
+    });
+
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      resetStatus.textContent = '';
+      resetInput.value = usernameInput.value.trim();
+      document.title = 'Reset Password';
       loginView.classList.add('hidden');
-      successView.classList.remove('hidden');
+      forgotView.classList.remove('hidden');
+      resetInput.focus();
+    });
+
+    forgotForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const account = resetInput.value.trim();
+      if (!account) return;
+
+      resetStatus.textContent = `Demo only: reset link prepared for ${account}.`;
+    });
+
+    backToLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.title = 'Login';
+      forgotView.classList.add('hidden');
+      loginView.classList.remove('hidden');
+      usernameInput.focus();
+    });
+
+    socialButtons.forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSuccess(`${btn.dataset.provider} user`);
+      });
     });
 
     logoutBtn.addEventListener('click', () => {
       loginForm.reset();
+      forgotForm.reset();
+      resetStatus.textContent = '';
       document.title = 'Login';
       successView.classList.add('hidden');
+      forgotView.classList.add('hidden');
       loginView.classList.remove('hidden');
       usernameInput.focus();
     });
   </script>
 </body>
 </html>
+
 
 
 
