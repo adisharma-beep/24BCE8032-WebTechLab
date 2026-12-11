@@ -1,0 +1,88 @@
+Ex 1
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Webpage</title>
+</head>
+<body>
+    <h1>My First Webpage</h1>
+    <p>
+        Hello! My name is Aditya Sharma, I am a student who is passionate about learning web development and design. 
+        I enjoy exploring how websites are built from scratch using basic coding languages. 
+        In my free time, I love solving logic puzzles and discovering new digital tools. 
+        Creating this webpage is my very first step toward becoming a skilled developer.
+    </p>
+    <hr>
+    <h2>My Favorite View</h2>
+    <img src="https://axenehp.com/wp-content/uploads/2019/02/20190225_header.jpg" alt="Sunny tropical beach" width="400">
+    <hr>
+    <h2>My 3 Favorite Subjects</h2>
+    <ol>
+        <li>Computer Science</li>
+        <li>Mathematics</li>
+        <li>Physics</li>
+    </ol>
+    <hr>
+    <h2>My 3 Hobbies</h2>
+    <ul>
+        <li>Reading technology blogs</li>
+        <li>Photography</li>
+        <li>Playing chess</li>
+    </ul>
+    <hr>
+    <p>
+        Want to search for more information? 
+        <a href="https://google.com" target="_blank" rel="noopener noreferrer">Visit Google</a>
+    </p>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+Experiment 2
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+</head>
+<body>
+    <h1>Student Information Form</h1>
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Student Details</legend>
+            <label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required><br><br>
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="student@example.com" required><br><br>
+            <label for="age">Age:</label><br>
+            <input type="number" id="age" name="age" min="5" max="100" required><br><br>
+            <label>Gender:</label><br>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label><br>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label><br>
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label><br><br>
+            <label for="subject">Favorite Subject:</label><br>
+            <select id="subject" name="subject">
+                <option value="computer_science">Computer Science</option>
+                <option value="mathematics">Mathematics</option>
+                <option value="physics">Physics</option>
+            </select><br><br>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+        </fieldset>
+    </form>
+</body>
+</html>
